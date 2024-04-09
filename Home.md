@@ -53,3 +53,27 @@ Okteteilla tarkoitetaan 8 bitin muodostamaa kuviota (bit pattern). Kyseessä on 
 
 Binääriluvut ovat 2:n potensseja, esim. `1011 0011` luetaan oikealta vasemmalle: 
 1 x 2<sup>0</sup> + 1 x <sup>1</sup> + 0 x 2<sup>2</sup> + 8 x 2<sup>3</sup> + 1 x <sup>4</sup> + 1 x 2<sup>5</sup> + 0 x 2<sup>6</sup> + 1 x 2<sup>7</sup> = 1 + 2 + 0 + 16 + 32 + 128 = 179
+
+Osoite tai peite | 1. oktetti | 2. oktetti | 3. oktetti | 4. oktetti
+|---|---|---|---|---|
+Desimaali osoite (dot notarion) | 179 | 123 | 65 |100 |
+Binääri osoite | 1011 0011 | 0111 1011 | 0100 0001 | 0110 0100 |
+Binäärimaski | 1111 1111 | 1111 1111 | 1111 1111 | 0000 0000
+Desimaalimaski | 255 | 255 | 255 | 0
+
+Maskin tarkoitus on kertoa, kuinka monta bittiä osoitteesta kuuluu verkko-osaan. Windowsissa on perinteisesti suosittu tapaa, jossa muutetaan bittimaski desimaaliluvuksi okteteittain. Muissa käyttöjärjestelmissä kerrotaan yksinkertaisesti montako bittiä kuuluu verkko-osaan. Maskissa pitää aina olla katkeamaton 1-bittien ketju, jota seuraa katkeamaton 0-bittien ketju.
+
+## Luokalliset ja luokattomat IP-osoitteet
+Alunperin IP-osoitteiden yhteydessä ei käytetty maskia lainkaan (Class based addressing scheme). IP-osoitteet jaettiin osoiteluokkiin:
+
+| Luokka | Mistä - Mihin | Konemäärä / verkko |
+|---|---|---|
+A | 1.0.0.0 - 127.255.255.255 | 16 milj.
+B | 128.0.0.0 - 171.255.255.255 | 65 534
+C | 192.0.0.0 - 223.255.255.255 | 254
+D | 224.0.0.0 - 239.255.255.255 | Ryhmäosoitteet (multicast)
+E | 240.0.0.0 - 254.255.255.255 | Kokeilut ja protokollakehitys
+
+Luokallisten osoitteiden ongelmana on joko liian suuri tai liian pieni konemäärä verkkoa kohden. Tästä syystä siirryttiin käyttämään erillistä maskia, joka mahdollistaa vapaan verkko- ja koneosan muodostamisen. Menetelmään viitataan usein termillä CIDR (Classles Inter Domain Routing).
+
+IP-osoite tarvitaan myös pelkälle verkolle ilman koneita. Se osoite, jossa koneosassa on pelkästään 0-bittejä on verkon osoite. Lisäksi tarvitaan yhteinen osoite verkon kaikille koneille. Sitä kutsutaan levyosoitteeksi (broadcast). Osoite, jossa kaikki konebitit ovat 1-bittejä, on verkon levitysosoite. Esim. luokan verkossa `192.168.253.0` on verkon osoite. `192.168.253.255` osoitteeseen lähetetty viesti menee verkon kaikille koneille. Tarkkaan ottaen tämä on ns. suunnattu levitysviesti (directed broadcast). Yleislevitysviesti käyttää osoitteena `255.255.255.255`-osoitetta. Kun kone etsii DHCP-palvelinta se käyttää tätä osoitetta, koska sillä ei ole vielä mitään tietoja verkosta jossa se on.
