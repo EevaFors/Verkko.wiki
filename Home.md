@@ -42,3 +42,14 @@ Esim. halutaan muodostaa yhteys tietokantapalvelimeen `sql11.starasoft.intra`;
 ns. ARP-kysely kaikille lähiverkon koneille "192.168.196.10 kerro MAC-osoitteesi". Kone jolla on tuo osoite, vastaa ja kertoo oman MAC-osoitteensa tyyliin "192.168.196.10 on A0-00-5D-36-FF-D2"
 5. Työasema tallentaa tämän tiedon omaan ARP-välimuistiinsa (Windows-koneessa 4min. ajaksi).
 6. Työasema lähettää viestin tähän osoitteeseen, jonka lähiverkon kytkin välittää oikeaan kaapeliin.
+
+### Oktetti ja maskit
+Okteteilla tarkoitetaan 8 bitin muodostamaa kuviota (bit pattern). Kyseessä on binäärimuotoinen esitys, mutta koska luvuista tulee pitkiä, käytetään lyhyempiä muotoja eli kymmenjärjestelmän (desimaali) tai 16-järjestelmän lukuja (heksadesimaali).
+
+| Binääri | Heksadesimaali | Desimaali |
+|---|---|---|
+11111111 | FF | 255
+00000000 | 00 | 0
+
+Binääriluvut ovat 2:n potensseja, esim. `1011 0011` luetaan oikealta vasemmalle: 
+1 x 2<sup>0</sup> + 1 x <sup>1</sup> + 0 x 2<sup>2</sup> + 8 x 2<sup>3</sup> + 1 x <sup>4</sup> + 1 x 2<sup>5</sup> + 0 x 2<sup>6</sup> + 1 x 2<sup>7</sup> = 1 + 2 + 0 + 16 + 32 + 128 = 179
